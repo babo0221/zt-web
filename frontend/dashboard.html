@@ -1,10 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-    <title>Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Zero Trust Intranet</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>로그인 성공 🎉</h1>
-    <p>여기가 대시보드다</p>
+<body class="dashboard-page">
+  <main class="dashboard-shell">
+    <section class="top-grid">
+      <div class="hero-card">
+        <p class="eyebrow">ZERO TRUST INTRANET</p>
+
+        <div class="hero-header">
+          <div class="avatar" id="badgeLetter">?</div>
+          <div class="hero-title-wrap">
+            <h1>Welcome, <span id="displayName">User</span></h1>
+            <div class="role-badge">Role: <span id="userRole">guest</span></div>
+            <p class="status-line" id="welcomeMessage">Authenticated access to internal resources is active.</p>
+          </div>
+        </div>
+
+        <p class="hero-description">
+          This is the main dashboard for Suspicion & Bias. Access to documents
+          and functions is controlled by account role and verified session state.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/docs.html" class="primary-btn">Internal Docs</a>
+          <a href="/board.html" class="primary-btn" style="background: #d780a0;">Open Board</a>
+          <a href="/profile.html" class="primary-btn secondary-dark">My Profile</a>
+          <button id="logoutBtn" class="outline-btn">Logout</button>
+        </div>
+
+        <div class="quote-box">
+          모든 접근 요청은 신뢰하지 않고 검증한다는 Zero Trust 원칙에 따라, 권한별로 다른 리소스와 기능이 표시됩니다.
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <p class="eyebrow">ACCESS OVERVIEW</p>
+        <h2 id="overviewTitle">User Access</h2>
+        <p id="overviewDescription">
+          기본 내부 문서와 개인 계정 기능에 접근할 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <h2 class="section-title">Available Features</h2>
+      <div class="feature-grid" id="featureGrid">
+        <div class="feature-card">
+          <div class="feature-label">COMMUNICATION</div>
+          <h3>Internal Board</h3>
+          <p>전사 공지사항 및 부서 간 업무 소통을 위한 자유 게시판입니다. 역할에 따라 쓰기 권한이 제한됩니다.</p>
+          <a href="/board.html" class="primary-btn" style="width: 100%; margin-top: 10px;">Go to Board</a>
+        </div>
+        </div>
+    </section>
+
+    <!-- SOC 관제 섹션 -->
+   <section class="features-section" id="socSection" style="display:none;">
+      <h2 class="section-title">SOC Security Dashboard</h2>
+      
+      <!-- 현재 위협 + Top 5 -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+        <div class="feature-card">
+          <div class="feature-label">THREAT DETECTION</div>
+          <h3>High-Risk User Detection</h3>
+          <div id="socContent">
+            <p style="color:#888;">Detecting anomalies...</p>
+          </div>
+          <button onclick="refreshRisk()" class="primary-btn" style="margin-top:12px; width:100%;">Refresh</button>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">HIGH-RISK USERS</div>
+          <h3>Top 5 Threat Actors</h3>
+          <canvas id="topUsersChart"></canvas>
+          <div id="totalLogBox"
+            style="
+              margin-top:18px;
+              padding:20px 16px;
+              border-radius:16px;
+              background:rgba(0,0,0,0.04);
+
+              display:flex;
+              justify-content:center;
+              align-items:center;
+              gap:10px;
+
+              min-height:100px;
+  
+              font-size:24px;
+              font-weight:700;
+              color:#222;
+              text-align:center;
+            ">
+            Total Logs:
+            <span id="totalLogCount"
+              style="
+                color:#e53935;
+                font-size:38px;
+                font-weight:800;
+              ">
+              0
+            </span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- 차트 -->
+      <div style="display:grid; grid-template-columns:3fr 2fr; gap:16px; margin-bottom:16px;">
+        
+        <!-- 위험 점수 & 민감 경로 추이 -->
+        <div style="display:flex; flex-direction:column; gap:16px; max-width:750px;">
+          <div class="feature-card">
+            <div class="feature-label">RISK SCORE TREND</div>
+            <h3 style>위험 점수 추이</h3>
+            <canvas id="scoreTrendChart" height="60"></canvas>
+            <div style="margin-top:24px;" class="feature-label">SENSITIVE PATH TREND</div>
+            <h3>민감 경로 추이</h3>
+            <canvas id="sensitiveChart" height="60"></canvas>
+          </div>
+        </div>
+
+        <!-- 탐지 소스 비율 -->
+        <div class="feature-card" style="display:flex; flex-direction:column; justify-content:flex-start;">
+          <div class="feature-label">DETECTION SOURCE</div>
+          <h3>탐지 소스 비율</h3>
+          <div style="width:90%; margin:0 auto;">
+            <canvas id="sourceChart" style="width:70% !important;"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 로그 테이블 -->
+      <div class="feature-card" style="margin-bottom:16px;">
+        <div class="feature-label">DETECTION LOG</div>
+        <h3>Threat Detection Records</h3>
+        <div id="logTable"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </body>
 </html>

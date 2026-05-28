@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Zero Trust Intranet</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+  <main class="dashboard-shell">
+    <section class="top-grid">
+      <div class="hero-card">
+        <p class="eyebrow">ADMIN PAGE</p>
+        <div class="hero-title-wrap">
+          <h1>User Management</h1>
+          <p class="status-line">관리자 전용 사용자 목록 조회 화면입니다.</p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="/dashboard.html" class="primary-btn secondary-dark">Back Dashboard</a>
+          <button id="adminLogoutBtn" class="outline-btn">Logout</button>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <p class="eyebrow">ACCESS</p>
+        <h2>Admin Only</h2>
+        <p>이 페이지는 admin 권한 계정만 접근할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <h2 class="section-title">Users</h2>
+      <div id="adminUsersTableWrap"></div>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

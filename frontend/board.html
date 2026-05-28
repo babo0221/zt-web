@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Board | Zero Trust</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-shell">
+        <div class="hero-card" style="margin-bottom: 28px;">
+            <div class="hero-title-wrap">
+                <div class="eyebrow">COMMUNICATION</div>
+                <h1>Internal Board</h1>
+                <p class="status-line">전사 공지 및 부서 간 소통을 위한 게시판입니다.</p>
+            </div>
+            <div class="hero-actions" style="margin-top: 24px;">
+                <a href="dashboard.html" class="outline-btn">Back to Dashboard</a>
+                <button id="writePostBtn" class="primary-btn">New Post</button>
+            </div>
+        </div>
+
+        <div id="writeFormSection" class="overview-card" style="display:none; margin-bottom: 28px;">
+            <h2>Create New Post</h2>
+            <div style="margin-bottom: 15px;">
+                <label>Title</label>
+                <input type="text" id="postTitle" placeholder="제목을 입력하세요">
+            </div>
+            
+            <div id="noticeOption" style="display:none; margin-bottom: 15px;">
+                <label style="display:flex; align-items:center; cursor:pointer;">
+                    <input type="checkbox" id="isNotice" style="width:auto; margin-right:8px;"> 
+                    <span style="color:#d780a0; font-weight:bold;">중요 공지사항으로 등록</span>
+                </label>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Content</label>
+                <textarea id="postContent" style="width:100%; height:200px; border-radius:14px; padding:16px; border:1px solid #d8c9cf; font-family:inherit;"></textarea>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="submitPost" class="primary-btn">Publish</button>
+                <button id="cancelWrite" class="outline-btn">Cancel</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th style="width: 100px;">Type</th>
+                        <th>Title</th>
+                        <th style="width: 150px;">Author</th>
+                        <th style="width: 180px;">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="boardList">
+                    </tbody>
+            </table>
+        </div>
+
+        <div id="modalOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999;"></div>
+        <div id="viewPostModal" class="overview-card" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:1000; width:90%; max-width:700px; max-height:80vh; overflow-y:auto;">
+            <div class="eyebrow" id="viewType">POST</div>
+            <h2 id="viewTitle" style="margin-top:10px;"></h2>
+            <p style="color:#666; font-size:0.9em;">Author: <span id="viewAuthor"></span> | Date: <span id="viewDate"></span></p>
+            <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+            <div id="viewContent" style="white-space:pre-wrap; line-height:1.6; min-height:150px;"></div>
+            <div style="margin-top: 30px; display: flex; gap: 10px;">
+                <button id="closeView" class="outline-btn">Close</button>
+                <button id="deletePostBtn" class="primary-btn" style="background:#ff4d4d; border-color:#ff4d4d; display:none;">Delete Post</button>
+            </div>
+        </div>
+    </div>
+    <script src="board.js"></script>
+</body>
+</html>

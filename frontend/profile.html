@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Zero Trust Intranet</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+  <main class="dashboard-shell">
+    <section class="profile-layout">
+      <div class="profile-card large">
+        <p class="eyebrow">PROFILE</p>
+        <h1>My Profile</h1>
+        <p class="auth-subtext">현재 로그인한 계정 정보와 비밀번호 변경 기능입니다.</p>
+
+        <div class="profile-info-list">
+          <div class="info-row">
+            <span class="info-label">Username</span>
+            <span class="info-value" id="profileUsername">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Role</span>
+            <span class="info-value" id="profileRole">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Created At</span>
+            <span class="info-value" id="profileCreatedAt">-</span>
+          </div>
+        </div>
+
+        <hr style="margin: 28px 0; border: none; border-top: 1px solid #ddd1d6;">
+
+        <h2 style="margin-bottom: 16px;">Change Password</h2>
+
+        <form id="changePasswordForm">
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" required>
+
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" required>
+
+          <label for="confirmPassword">Confirm New Password</label>
+          <input type="password" id="confirmPassword" required>
+
+          <button type="submit" class="primary-btn auth-submit-btn">Change Password</button>
+        </form>
+
+        <p id="passwordMsg" class="form-message"></p>
+
+        <div class="hero-actions">
+          <a href="/dashboard.html" class="primary-btn secondary-dark">Back Dashboard</a>
+          <button id="profileLogoutBtn" class="outline-btn">Logout</button>
+        </div>
+      </div>
+
+      <div class="profile-card side">
+        <p class="eyebrow">ACCOUNT STATUS</p>
+        <h2 id="profileOverviewTitle">-</h2>
+        <p id="profileOverviewDescription">-</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internal Docs | Zero Trust Intranet</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+  <main class="dashboard-shell">
+    <section class="top-grid">
+      <div class="hero-card">
+        <p class="eyebrow">ZERO TRUST INTRANET</p>
+
+        <div class="hero-title-wrap">
+          <h1>Internal Docs</h1>
+          <p class="status-line">Protected documents by role-based access control.</p>
+        </div>
+
+        <p class="hero-description">
+          문서는 역할에 따라 접근 권한이 다르게 적용됩니다. 현재 로그인한 계정의 권한에 맞는
+          문서만 표시되며, 허용되지 않은 문서는 열 수 없습니다.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/dashboard.html" class="primary-btn secondary-dark">Back Dashboard</a>
+          <a href="/profile.html" class="outline-btn">My Profile</a>
+          <a href="/admin.html" class="outline-btn" id="adminPageBtn" style="display:none;">Admin Page</a>
+          <button id="docsLogoutBtn" class="outline-btn">Logout</button>
+        </div>
+
+        <div class="quote-box">
+          모든 내부 문서는 Zero Trust 원칙에 따라 사용자 역할과 세션 상태를 검증한 뒤 접근을 허용합니다.
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <p class="eyebrow">CURRENT SESSION</p>
+        <h2 id="docsRoleTitle">User Access</h2>
+        <p id="docsSessionText">현재 사용자 정보를 불러오는 중입니다.</p>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <h2 class="section-title">Available Documents</h2>
+      <div class="feature-grid" id="docsGrid"></div>
+    </section>
+  </main>
+
+  <script src="/docs.js"></script>
+</body>
+</html>
